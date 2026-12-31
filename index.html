@@ -32,7 +32,30 @@ footer{font-size:12px;color:#d1eee6;line-height:1.7;margin:35px auto 0;max-width
 footer a{color:#fff;text-decoration:underline}
 #selection{min-height:24px;color:#ffe16b;font-size:14px;margin:-15px 0 20px}
 @media(max-width:480px){.wrap{padding-top:22px}.brand{margin:16px 0 36px}.platform{min-height:86px}.countdown{gap:7px}.unit{padding:15px 3px 12px;border-radius:14px}.info{padding:18px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+/* Entrada: os elementos caem do céu, batem e se acomodam no lugar. */
+@keyframes sky-impact{
+  0%{translate:0 -115vh;opacity:0}
+  68%{translate:0 13px;opacity:1}
+  82%{translate:0 -6px}
+  93%{translate:0 3px}
+  100%{translate:0 0}
+}
+.brand,.platforms,#selection,.download-note,h2,.countdown,.waiting,.info,footer{
+  animation:sky-impact 1.05s cubic-bezier(.2,.78,.25,1) both;
+  will-change:translate,opacity;
+}
+.brand{animation-delay:.05s}
+.platforms{animation-delay:.18s}
+.platform:nth-child(1){animation:sky-impact 1.05s cubic-bezier(.2,.78,.25,1) .28s both}
+.platform:nth-child(2){animation:sky-impact 1.05s cubic-bezier(.2,.78,.25,1) .4s both}
+#selection{animation-delay:.48s}
+.download-note{animation-delay:.56s}
+h2{animation-delay:.64s}
+.countdown{animation-delay:.72s}
+.waiting{animation-delay:.82s}
+.info{animation-delay:.92s}
+footer{animation-delay:1.02s}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important;translate:none!important}}
 </style>
 </head>
 <body><main class="wrap">
