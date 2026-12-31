@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#245f59">
+<meta name="description" content="Acompanhe a chegada do UserMods.">
+<title>UserMods — O lançamento está chegando</title>
+<style>
+@font-face{font-family:VCR;src:url('assets/VCR_OSD_MONO_1.001.ttf') format('truetype');font-display:swap}
+:root{--bg:#286b63;--deep:#071e1b;--mint:#54e5c0;--yellow:#ffd34d;--paper:#e9fff8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--paper);font-family:VCR,'Courier New',monospace;background:radial-gradient(ellipse at 50% 12%,#3b8178 0,#286b63 54%,#1b504b 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:radial-gradient(#cafff1 1px,transparent 1px);background-size:22px 22px}
+.wrap{width:min(760px,calc(100% - 34px));margin:auto;padding:38px 0 34px;text-align:center;position:relative}
+.brand{font-family:VCR,monospace;font-size:clamp(44px,11vw,88px);line-height:.9;letter-spacing:-4px;color:#f4f4ff;text-shadow:4px 5px 0 #11142f,7px 8px 0 #090b1b,-2px -2px 0 #fff;transform:rotate(-2deg);margin:24px 0 48px}
+.brand small{display:block;font-size:clamp(20px,5vw,38px);letter-spacing:1px;margin-top:12px}
+.platforms{position:relative;margin:0 auto 30px;width:min(540px,100%);padding:12px;border:7px solid #657b7a;border-radius:25px;background:linear-gradient(145deg,#a4b6ad,#354c4a 35%,#182a29 75%);box-shadow:inset 0 0 0 4px #17201f,0 15px 30px #062b2777;display:grid;gap:9px}
+.platform{appearance:none;border:2px solid #466d66;border-radius:15px;background:linear-gradient(100deg,#477f75,#244c47);color:#071d1a;min-height:108px;display:flex;align-items:center;justify-content:center;gap:18px;font:inherit;font-size:clamp(25px,7vw,45px);cursor:pointer;position:relative;transition:transform .25s,filter .25s,background .25s;overflow:hidden}
+.platform:after{content:"";position:absolute;inset:-80% auto -80% -45%;width:30%;transform:rotate(25deg);background:#fff5;transition:left .5s}
+.platform:active{transform:scale(.97)}.platform:hover{filter:brightness(1.16);transform:translateY(-2px)}.platform:hover:after{left:130%}
+.platform .symbol{font-family:Arial,sans-serif;font-size:clamp(38px,9vw,58px);font-weight:900}.platform.selected{background:linear-gradient(100deg,#7ae7ca,#398e7c);box-shadow:inset 0 0 0 3px #d2fff1,0 0 0 3px #35d5ad}
+.platform .tag{position:absolute;right:12px;top:10px;background:var(--yellow);color:#161b13;border-radius:10px;padding:5px 10px;font-size:13px;transform:rotate(4deg)}
+.download-note{font-size:14px;margin:16px auto 34px;color:#e2fff7}
+h2{font-size:clamp(25px,6vw,39px);font-weight:400;letter-spacing:1px;text-transform:uppercase;margin:20px 0 24px;text-shadow:0 2px 0 #163f39}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 auto 28px}
+.unit{background:#061e1b;border:2px solid #17695e;border-radius:19px;padding:20px 6px 16px;box-shadow:0 12px 25px #052b2770;min-width:0}
+.unit b{display:block;color:var(--mint);font-size:clamp(24px,7vw,42px);line-height:1.2;letter-spacing:1px}.unit span{display:block;font-size:clamp(10px,3vw,15px);margin-top:6px}
+.waiting{color:var(--yellow);font-size:clamp(16px,4vw,22px);line-height:1.5;margin:28px auto 32px;max-width:520px;text-shadow:1px 2px #263d28}
+.info{background:#071e1bdc;border:2px solid #17695e;border-radius:22px;padding:22px;text-align:left;box-shadow:0 14px 28px #063a3370}
+.info h3{font-size:clamp(22px,5vw,30px);font-weight:400;color:var(--mint);margin:0 0 12px}.info p{line-height:1.65;margin:0;color:#effffb;font-size:15px}
+footer{font-size:12px;color:#d1eee6;line-height:1.7;margin:35px auto 0;max-width:600px}
+footer a{color:#fff;text-decoration:underline}
+#selection{min-height:24px;color:#ffe16b;font-size:14px;margin:-15px 0 20px}
+@media(max-width:480px){.wrap{padding-top:22px}.brand{margin:16px 0 36px}.platform{min-height:86px}.countdown{gap:7px}.unit{padding:15px 3px 12px;border-radius:14px}.info{padding:18px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body><main class="wrap">
+<div class="brand">USERMODS<small>O PRÓXIMO PASSO COMEÇA AQUI</small></div>
+<div class="platforms" aria-label="Plataformas">
+<button class="platform" data-platform="Windows" type="button"><span class="symbol">▦</span> WINDOWS <span class="tag">EM BREVE</span></button>
+<button class="platform" data-platform="Android" type="button"><span class="symbol">◉</span> ANDROID <span class="tag">EM BREVE</span></button>
+</div>
+<p id="selection" aria-live="polite">Escolha sua plataforma para ver as novidades.</p>
+<p class="download-note">Os downloads serão liberados nesta página quando o lançamento for anunciado.</p>
+<h2>O lançamento está chegando</h2>
+<div class="countdown" aria-label="Contagem regressiva ainda sem data">
+<div class="unit"><b>??</b><span>dias</span></div><div class="unit"><b>??</b><span>horas</span></div><div class="unit"><b>??</b><span>min</span></div><div class="unit"><b>??</b><span>seg</span></div>
+</div>
+<p class="waiting">A data ainda não foi definida.<br>Volte em breve para acompanhar!</p>
+<section class="info"><h3>Uma nova experiência UserMods</h3><p>O UserMods está sendo preparado para Android e Windows. Assim que as versões estiverem prontas, os botões desta página vão levar diretamente aos downloads oficiais.</p></section>
+<footer>Projeto independente EoUser · UserMods<br><a href="https://github.com/EoUserMan/UserMods">Código-fonte no GitHub</a> · <a href="https://github.com/EoUserMan/EoUser-BR">EoUser-BR</a><br>Among Us é propriedade de seus respectivos titulares. UserMods não é afiliado à Innersloth.</footer>
+</main>
+<script>
+document.querySelectorAll('.platform').forEach(button=>button.addEventListener('click',()=>{
+ document.querySelectorAll('.platform').forEach(item=>item.classList.remove('selected'));
+ button.classList.add('selected');
+ const name=button.dataset.platform;
+ document.getElementById('selection').textContent=name+' selecionado — o download será liberado quando a versão estiver publicada.';
+ if(navigator.vibrate) navigator.vibrate(18);
+}));
+</script></body></html>
