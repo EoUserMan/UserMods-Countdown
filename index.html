@@ -29,6 +29,14 @@ h2{font-size:clamp(25px,6vw,39px);font-weight:400;letter-spacing:1px;text-transf
 .info{background:#071e1bdc;border:2px solid #17695e;border-radius:22px;padding:22px;text-align:left;box-shadow:0 14px 28px #063a3370}
 .info h3{font-size:clamp(22px,5vw,30px);font-weight:400;color:var(--mint);margin:0 0 12px}.info p{line-height:1.65;margin:0;color:#effffb;font-size:15px}
 footer{font-size:12px;color:#d1eee6;line-height:1.7;margin:35px auto 0;max-width:600px}
+.presence{margin:0 auto 30px;padding:22px 18px;max-width:560px;background:#071e1be8;border:2px solid #54e5c0;border-radius:22px;box-shadow:0 12px 28px #052b2770}
+.presence h3{margin:0 0 12px;color:var(--mint);font-size:clamp(22px,5vw,30px);font-weight:400}
+.presence-status{min-height:28px;margin:0 auto 16px;color:var(--yellow);font-size:clamp(15px,3.8vw,20px);line-height:1.5}
+.presence-button{appearance:none;border:2px solid #d2fff1;border-radius:13px;padding:14px 22px;min-height:52px;background:linear-gradient(100deg,#7ae7ca,#398e7c);color:#06221d;font:inherit;font-size:clamp(15px,3.8vw,19px);cursor:pointer;box-shadow:0 5px 0 #164b42;transition:transform .15s,filter .15s}
+.presence-button:active{transform:translateY(3px);box-shadow:0 2px 0 #164b42}
+.presence-button:disabled{cursor:default;filter:saturate(.75);opacity:.9;box-shadow:none}
+.presence-note{margin:14px 0 0;color:#d1eee6;font-size:12px;line-height:1.5}
+
 footer a{color:#fff;text-decoration:underline}
 #selection{min-height:24px;color:#ffe16b;font-size:14px;margin:-15px 0 20px}
 @media(max-width:480px){.wrap{padding-top:22px}.brand{margin:16px 0 36px}.platform{min-height:86px}.countdown{gap:7px}.unit{padding:15px 3px 12px;border-radius:14px}.info{padding:18px}}
@@ -70,6 +78,12 @@ footer{animation-delay:1.02s}
 <div class="countdown" aria-label="Contagem regressiva ainda sem data">
 <div class="unit"><b>??</b><span>dias</span></div><div class="unit"><b>??</b><span>horas</span></div><div class="unit"><b>??</b><span>min</span></div><div class="unit"><b>??</b><span>seg</span></div>
 </div>
+<section class="presence" aria-labelledby="presence-title">
+  <h3 id="presence-title">MARCAR PRESENÇA</h3>
+  <p id="presence-status" class="presence-status" aria-live="polite">Entre para a contagem de quem está esperando!</p>
+  <button id="presence-button" class="presence-button" type="button">✓ MARCAR PRESENÇA</button>
+  <p class="presence-note">Sua confirmação fica salva neste dispositivo e navegador.</p>
+</section>
 <p class="waiting">A data ainda não foi definida.<br>Volte em breve para acompanhar!</p>
 <section class="info"><h3>Uma nova experiência UserMods</h3><p>O UserMods está sendo preparado para Android e Windows. Assim que as versões estiverem prontas, os botões desta página vão levar diretamente aos downloads oficiais.</p></section>
 <footer>Projeto independente EoUser · UserMods<br><a href="https://github.com/EoUserMan/UserMods">Código-fonte no GitHub</a> · <a href="https://github.com/EoUserMan/EoUser-BR">EoUser-BR</a><br>Among Us é propriedade de seus respectivos titulares. UserMods não é afiliado à Innersloth.</footer>
@@ -82,4 +96,83 @@ document.querySelectorAll('.platform').forEach(button=>button.addEventListener('
  document.getElementById('selection').textContent=name+' selecionado — o download será liberado quando a versão estiver publicada.';
  if(navigator.vibrate) navigator.vibrate(18);
 }));
-</script></body></html>
+</script>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/+esm';
+
+const SUPABASE_URL = 'https://ajqrctzpasyjetpidnqs.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_SYpwv2e_S8XZRCvDPQMMng_h0Cg5u87';
+const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+const STORAGE_KEY = 'usermods_countdown_presence_v1';
+const button = document.getElementById('presence-button');
+const status = document.getElementById('presence-status');
+
+async function getPresenceCount() {
+  const { count, error } = await supabase
+    .from('countdown_presence')
+    .select('device_id', { count: 'exact', head: true });
+  if (error) throw error;
+  return count ?? 0;
+}
+
+function renderPresence(total) {
+  const hasMarked = Boolean(localStorage.getItem(STORAGE_KEY));
+  if (hasMarked) {
+    const others = Math.max(total - 1, 0);
+    const people = others === 1 ? 'pessoa' : 'pessoas';
+    status.textContent = `Você e mais ${others} ${people} estão esperando!`;
+    button.textContent = '✓ PRESENÇA CONFIRMADA';
+    button.disabled = true;
+  } else {
+    status.textContent = total === 0
+      ? 'Seja a primeira pessoa a marcar presença!'
+      : `${total} ${total === 1 ? 'pessoa já marcou' : 'pessoas já marcaram'} presença. Você vem?`;
+    button.textContent = '✓ MARCAR PRESENÇA';
+    button.disabled = false;
+  }
+}
+
+async function refreshPresence() {
+  try {
+    renderPresence(await getPresenceCount());
+  } catch (error) {
+    console.error('Erro ao carregar presenças:', error);
+    if (!localStorage.getItem(STORAGE_KEY)) {
+      status.textContent = 'Não foi possível carregar a contagem agora. Tente novamente.';
+    }
+  }
+}
+
+button.addEventListener('click', async () => {
+  if (localStorage.getItem(STORAGE_KEY)) {
+    await refreshPresence();
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = 'REGISTRANDO...';
+  status.textContent = 'Registrando sua presença...';
+
+  try {
+    const deviceId = crypto.randomUUID();
+    const { error } = await supabase
+      .from('countdown_presence')
+      .insert({ device_id: deviceId });
+
+    if (error) throw error;
+
+    localStorage.setItem(STORAGE_KEY, deviceId);
+    await refreshPresence();
+  } catch (error) {
+    console.error('Erro ao marcar presença:', error);
+    status.textContent = 'Não foi possível registrar. Verifique sua conexão e tente novamente.';
+    button.disabled = false;
+    button.textContent = 'TENTAR NOVAMENTE';
+  }
+});
+
+refreshPresence();
+const presenceRefreshTimer = window.setInterval(refreshPresence, 20000);
+window.addEventListener('pagehide', () => window.clearInterval(presenceRefreshTimer), { once: true });
+</script>
+</body></html>
